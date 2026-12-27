@@ -1,6 +1,13 @@
 """Interactive Streamlit dashboard for demand, hierarchy, drift, and inventory."""
 import json
+import sys
 from pathlib import Path
+
+# Ensure the repository root is importable when Streamlit launches this file
+# directly from the src/ directory (as it does on Streamlit Community Cloud).
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+if str(PROJECT_ROOT) not in sys.path:
+    sys.path.insert(0, str(PROJECT_ROOT))
 
 import pandas as pd
 import plotly.express as px
@@ -12,7 +19,7 @@ from src.inventory.calculate import calculate_inventory
 st.set_page_config(page_title="Demand Forecasting Portfolio", layout="wide")
 st.title("Hierarchical Demand Forecasting")
 
-root = Path(__file__).resolve().parents[1]
+root = PROJECT_ROOT
 processed = root / "data" / "processed"
 
 required = [
