@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+.pytest_cache/
+data/raw/*.csv
+data/processed/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+*.py[cod]
+.env
+.env.*
+!.env.example
+mlruns/
+*.duckdb
+*.duckdb.wal
+.streamlit/secrets.toml
+
+# Generated pipeline outputs
+data/features/*
+data/forecasts/*
+data/models/*
+data/monitoring/*
+data/warehouse/*
+mlruns/
+*.duckdb
+*.duckdb.wal
